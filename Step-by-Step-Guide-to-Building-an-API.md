@@ -62,7 +62,7 @@ Select the _DataModel.xsd_ you just created and enter **ServerDataModelGenerator
 
 ## Step 9
 
-Copy and paste this source into the DataModel.xsd file that you just created.
+Copy and paste this source into the **DataModel.xsd** file that you just created.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -127,12 +127,12 @@ Save the file.  The Custom Tool will generate the multi-user, in-memory database
 
 ## Step 9
 
-Right-Click on the 
+Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
+Select the **DataModel.xsd** you just created and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace (we need to force the in-memory data model and the controller into the same namespace so they can find each other).  Your project should now look like this:
 
-## Step 7
+![](https://i.imgur.com/dKaItL4.png)
 
-Select the _DataModel.xsd_ you just created and enter **RestApiGenerator** as the _Custom Tool:_
+## Step 10
 
-![](https://i.imgur.com/RuXNgWd.png)
-
+That's it!  You should be able to compile and run this as a web service now.  Just hit F5.
