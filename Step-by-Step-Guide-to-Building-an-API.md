@@ -2,7 +2,7 @@
 
 ## Step 1
 
-In Visual Studio, Select Tools >  Extensions and Updates:
+In Visual Studio, Select `Tools >  Extensions and Updates`:
 
 ![](https://i.imgur.com/eAncjOE.png)
 
@@ -34,13 +34,90 @@ This will be a Web API service.  Take all the default settings.
 
 At this point you should have a solution that looks like this:
 
-![](https://i.imgur.com/YNfsdEW.png)
+![](https://i.imgur.com/EXZEpVK.png)
+
+Select the _ValuesController.cs_ that was added by the template and delete it.
 
 ## Step 6
 
+Right-Click on the **Controllers** folder and Add a new item to the project.
+
+![](https://i.imgur.com/XV1ESvq.png)
+
+Select _ASP.NET Core > Data > XML File_ and change the name to _DataModel.xsd_ (Note the
+different extension.  Everything will work fine with an XML extension, but the XSD will allow the
+Visual Studio Designer to recognize this as an Schema file).
+
+![](https://i.imgur.com/INtnL96.png)
+
 ## Step 7
+
+Select the _DataModel.xsd_ you just created and enter **RestApiGenerator** as the _Custom Tool:_
+
+![](https://i.imgur.com/QLiHREX.png)
+
+## Step 8
 
 Copy and paste this source into the DataModel.xsd file that you just created.
 
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="Domain" targetNamespace="http://tempuri.org/Domain.xsd" xmlns="http://tempuri.org/Domain.xsd" xmlns:mstns="http://tempuri.org/Domain.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gfdata="urn:schemas-gamma-four-com:xml-gfdata">
+  <xs:element name="Domain">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Customer" gfdata:verbs="Delete,Get,Post,Put">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="CustomerId" gfdata:AutoIncrement="true" type="xs:int" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Order" gfdata:verbs="Delete,Get,Post,Put">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CustomerId" type="xs:int" />
+              <xs:element name="OrderId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="ProductId" type="xs:int" />
+              <xs:element name="Quantity" type="xs:decimal" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Product" gfdata:verbs="Delete,Get,Post,Put">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="Name" type="xs:string"/>
+              <xs:element name="Price" type="xs:double" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="CustomerKey" gfdata:IsPrimaryKey="true">
+      <xs:selector xpath=".//mstns:Customer" />
+      <xs:field xpath="mstns:CustomerId" />
+    </xs:unique>
+    <xs:unique name="OrderKey" gfdata:IsPrimaryKey="true">
+      <xs:selector xpath=".//mstns:Order" />
+      <xs:field xpath="mstns:OrderId" />
+    </xs:unique>
+    <xs:unique name="ProductKey" gfdata:IsPrimaryKey="true">
+      <xs:selector xpath=".//mstns:Product" />
+      <xs:field xpath="mstns:ProductId" />
+    </xs:unique>
+    <xs:keyref name="CustomerOrderdKey" refer="CustomerKey">
+      <xs:selector xpath=".//mstns:Order" />
+      <xs:field xpath="mstns:CustomerId" />
+    </xs:keyref>
+    <xs:keyref name="ProductOrderKey" refer="ProductKey">
+      <xs:selector xpath=".//mstns:Order" />
+      <xs:field xpath="mstns:ProductId" />
+    </xs:keyref>
+  </xs:element>
+</xs:schema>
+```
 
+Save the file.  The Custom Tool will generate your controllers for you.  Have a look at the code and enjoy the amount of code that's being generated and maintained by this tool.
 
