@@ -40,15 +40,34 @@ Select the _ValuesController.cs_ that was added by the template and delete it.
 
 ## Step 6
 
-Right-Click on the **Controllers** folder and Add a new item to the project.
+Add the **Microsoft.EntityFrameworkCore** and **GammaFour.Data** packages using the **Tools > NuGet Package Manager > Package Manager Console**.
 
-![](https://i.imgur.com/XV1ESvq.png)
+![](https://i.imgur.com/uY2wLw6.png)
 
-Select _ASP.NET Core > Data > XML File_ and change the name to _DataModel.xsd_ (Note the
-different extension.  Everything will work fine with an XML extension, but the XSD will allow the
-Visual Studio Designer to recognize this as an Schema file).
+## Step 7
+
+Right-Click on the **WebApplication1** project and **Add > New Item** to the project.
+
+![](https://i.imgur.com/lAcWOJ3.png)
+
+Select **ASP.NET Core > Data > XML File** and change the name to _DataModel.xsd_ (Note that you should change the extension.  Everything will work fine with an XML extension, but the XSD extension will allow the Visual Studio Designer to recognize this as a Schema file).
 
 ![](https://i.imgur.com/INtnL96.png)
+
+## Step 8
+
+Select the _DataModel.xsd_ you just created and enter **ServerDataModelGenerator** as the _Custom Tool:_
+
+![](https://i.imgur.com/dsDWt7a.png)
+
+## Step 9
+
+Right-Click on the **Controllers** folder and repeat Step 7 (using the same file name and extension).
+
+
+
+Again, select *_ASP.NET Core > Data > XML File_* and change the name (again) to _DataModel.xsd_.
+
 
 ## Step 7
 
