@@ -62,21 +62,6 @@ Select the _DataModel.xsd_ you just created and enter **ServerDataModelGenerator
 
 ## Step 9
 
-Right-Click on the **Controllers** folder and repeat Step 7 (using the same file name and extension).
-
-
-
-Again, select *_ASP.NET Core > Data > XML File_* and change the name (again) to _DataModel.xsd_.
-
-
-## Step 7
-
-Select the _DataModel.xsd_ you just created and enter **RestApiGenerator** as the _Custom Tool:_
-
-![](https://i.imgur.com/QLiHREX.png)
-
-## Step 8
-
 Copy and paste this source into the DataModel.xsd file that you just created.
 
 ```xml
@@ -138,5 +123,16 @@ Copy and paste this source into the DataModel.xsd file that you just created.
 </xs:schema>
 ```
 
-Save the file.  The Custom Tool will generate your controllers for you.  Have a look at the code and enjoy the amount of code that's being generated and maintained by this tool.
+Save the file.  The Custom Tool will generate the multi-user, in-memory database for you.  Next we'll create the RESTful API that accesses the database.
+
+## Step 9
+
+Right-Click on the 
+
+
+## Step 7
+
+Select the _DataModel.xsd_ you just created and enter **RestApiGenerator** as the _Custom Tool:_
+
+![](https://i.imgur.com/RuXNgWd.png)
 
