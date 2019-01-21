@@ -8,17 +8,16 @@ In Visual Studio, Select `Tools >  Extensions and Updates`:
 
 ![](https://i.imgur.com/eAncjOE.png)
 
-## Step 2
 Search the Online Visual Studio Marketplace for Data Model Generator.  Select it
 and install.
 
 ![](https://i.imgur.com/BVXh6XG.png)
 
-## Step 3
+## Step 2
 
 You'll need to exit out of Visual Studio and then start it back up to install the extension.
 
-## Step 4
+## Step 3
 
 Create a new .NET Core project.
 
@@ -32,7 +31,7 @@ This will be a Web API service.  Take all the default settings.
 
 ![](https://i.imgur.com/IyWEHUd.png)
 
-## Step 5
+## Step 4
 
 At this point you should have a solution that looks like this:
 
@@ -40,13 +39,13 @@ At this point you should have a solution that looks like this:
 
 Select the _ValuesController.cs_ that was added by the template and delete it.
 
-## Step 6
+## Step 5
 
 Add the **Microsoft.EntityFrameworkCore** and **GammaFour.Data** packages using the **Tools > NuGet Package Manager > Package Manager Console**.
 
 ![](https://i.imgur.com/uY2wLw6.png)
 
-## Step 7
+## Step 6
 
 Right-Click on the **WebApplication1** project and **Add > New Item** to the project.
 
@@ -56,13 +55,13 @@ Select **ASP.NET Core > Data > XML File** and change the name to _DataModel.xsd_
 
 ![](https://i.imgur.com/INtnL96.png)
 
-## Step 8
+## Step 7
 
 Select the _DataModel.xsd_ you just created and enter **ServerDataModelGenerator** as the _Custom Tool:_
 
 ![](https://i.imgur.com/dsDWt7a.png)
 
-## Step 9
+## Step 8
 
 Copy and paste this source into the **DataModel.xsd** file that you just created.
 
@@ -127,7 +126,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 Save the file.  The Custom Tool will generate the multi-user, in-memory database for you.  Next we'll create the RESTful API that accesses the database.
 
-## Step 10
+## Step 9
 
 Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
@@ -135,7 +134,7 @@ Select the **DataModel.xsd** you just created and enter **RestApiGenerator** as 
 
 ![](https://i.imgur.com/dKaItL4.png)
 
-## Step 11
+## Step 10
 
 At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you should access to a local or remote version of SQL Server.
 
@@ -163,7 +162,7 @@ This instructs the Dependency Injection container how to build and use our data 
 
 Compile the solution using Ctrl+Shift+B.
 
-## Step 12
+## Step 11
 
 The generated code contains a complete description of the entities and their relations that Entity Framework can use to build the persistent database.  Open up the Package Manager Console with **Tools > NuGet Package Manager > Package Manager Console** and type:
 
@@ -173,7 +172,7 @@ When that task has completed, update the database with this new migration with:
 
 ![](https://i.imgur.com/b2ocgwi.png)
 
-## Step 13
+## Step 12
 
 Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the Solution Explorer and click on 'Properties'.  Select the **Debug** tab on the right and enter "api/Customers" in the **Launch browser** setting:
 
@@ -181,5 +180,5 @@ Now, update your debugger settings to display the Customer records by default wh
 
 ## Step 13
 
-That's it!  You should be able to compile and run this as a web service now.  Just hit F5.
+That's it!  You now have a fully functional, cached Web Service you can access through a RESTful API.  Just hit F5.
 
