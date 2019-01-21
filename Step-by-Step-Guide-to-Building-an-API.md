@@ -1,6 +1,6 @@
 # Step-By-Step Guide
 
-##Prerequisites
+## Prerequisites
 
 In order to run this tutorial, you'll need administrator access to an SQL Server database.
 
