@@ -117,7 +117,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 </xs:schema>
 ```
 
-Save the file.  The Custom Tool will generate the multi-user, in-memory database for you.  Next we'll create the RESTful API that accesses the database.
+Save the file with **Ctrl+S**.
 
 ## Step 8
 
@@ -129,7 +129,7 @@ Give each of the schema files a custom tool to execute.  Select the _DataModel.x
 
 ![](https://i.imgur.com/dsDWt7a.png)
 
-Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace (we need to force the in-memory data model and the controller into the same namespace so they can find each other).  Your project should now look like this:
+Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace.  You'll need to right click on the **DataModel.xsd** and select **Run Custom Tool** to force Visual Studio to apply the namespace change.  _The two modules must be in the same namespace in order to reference each other, so it's important to perform this step._  Your project should now look like this:
 
 ![](https://i.imgur.com/dKaItL4.png)
 
