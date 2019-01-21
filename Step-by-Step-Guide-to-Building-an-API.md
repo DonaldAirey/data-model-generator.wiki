@@ -135,7 +135,7 @@ Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGene
 
 ## Step 10
 
-At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you should access to a local or remote version of SQL Server.
+At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you'll need access to a local or remote version of SQL Server.
 
 Change the _ConfigureService_ method in **Startup.cs** so that it looks like this:
 
