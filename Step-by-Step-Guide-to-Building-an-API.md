@@ -8,7 +8,7 @@ In Visual Studio, Select **Tools >  Extensions and Updates...**
 
 ![](https://i.imgur.com/eAncjOE.png)
 
-Search the **Online > Visual Studio Marketplace** for **Data Model Generator**.  Press the **Download** button to install it..
+Search the **Online > Visual Studio Marketplace** for **Data Model Generator**.  Press the **Download** button to install it.  Once installed, press the **Close** button to exit out of the **Extensions and Updates** dialog.
 
 ![](https://i.imgur.com/BVXh6XG.png)
 
@@ -18,15 +18,15 @@ You'll need to exit out of Visual Studio and then start it back up to install th
 
 ## Step 3
 
-Create a new .NET Core project.
+Create a new project.
 
 ![](https://i.imgur.com/LG5BARb.png)
 
-Create a new ASP.NET Core Web Application project.
+We're going to create a new **ASP.NET Core Web Application** project called **WebApplication1**.
 
 ![](https://i.imgur.com/3R3zyjd.png)
 
-This will be a Web API service.  Take all the default settings.
+Use the **API** template to create the service.  Take all the default settings.
 
 ![](https://i.imgur.com/IyWEHUd.png)
 
@@ -55,12 +55,6 @@ Select **ASP.NET Core > Data > XML File** and change the name to _DataModel.xsd_
 ![](https://i.imgur.com/INtnL96.png)
 
 ## Step 7
-
-Select the _DataModel.xsd_ you just created and enter **ServerDataModelGenerator** as the _Custom Tool:_
-
-![](https://i.imgur.com/dsDWt7a.png)
-
-## Step 8
 
 Copy and paste this source into the **DataModel.xsd** file that you just created.
 
@@ -125,11 +119,17 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 Save the file.  The Custom Tool will generate the multi-user, in-memory database for you.  Next we'll create the RESTful API that accesses the database.
 
-## Step 9
+## Step 8
 
 Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
-Select the **DataModel.xsd** you just created and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace (we need to force the in-memory data model and the controller into the same namespace so they can find each other).  Your project should now look like this:
+## Step 9
+
+Give each of the schema files a custom tool to execute.  Select the _DataModel.xsd_ in the root directory and enter **ServerDataModelGenerator** as the _Custom Tool:_
+
+![](https://i.imgur.com/dsDWt7a.png)
+
+Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace (we need to force the in-memory data model and the controller into the same namespace so they can find each other).  Your project should now look like this:
 
 ![](https://i.imgur.com/dKaItL4.png)
 
