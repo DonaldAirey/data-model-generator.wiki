@@ -139,18 +139,18 @@ At this point we have a complete Web Service with a RESTful API.  The next step 
 
 Change the _ConfigureService_ method in **Startup.cs** so that it looks like this:
 
-`
-    // This method gets called by the runtime. Use this method to add services to the container.`
-    public void ConfigureServices(IServiceCollection services)
-    {
-            `services.AddDbContext<DataModelContext>(`
-                `options => options.UseSqlServer(this.Configuration.GetConnectionString("SqlServerConnection")), ServiceLifetime.Transient, ServiceLifetime.Transient);`
+```csharp
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddDbContext<DataModelContext>(
+                options => options.UseSqlServer(this.Configuration.GetConnectionString("SqlServerConnection")), ServiceLifetime.Transient, ServiceLifetime.Transient);
 
-            `services.AddSingleton<DataModel>();`
+            services.AddSingleton<DataModel>();
 
-            `services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);`
-        `}`
-
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+        }
+```
 This instructs the Dependency Injection container how to build our data model and the DbContext we'll use to communicate with the database.
 
 
