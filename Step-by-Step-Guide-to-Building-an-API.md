@@ -66,8 +66,8 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="Domain" targetNamespace="http://tempuri.org/Domain.xsd" xmlns="http://tempuri.org/Domain.xsd" xmlns:mstns="http://tempuri.org/Domain.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gfdata="urn:schemas-gamma-four-com:xml-gfdata">
-  <xs:element name="Domain">
+<xs:schema id="DataModel" targetNamespace="http://tempuri.org/DataModel.xsd" xmlns="http://tempuri.org/DataModel.xsd" xmlns:mstns="http://tempuri.org/DataModel.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gfdata="urn:schemas-gamma-four-com:xml-gfdata">
+  <xs:element name="DataModel">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
         <xs:element name="Customer" gfdata:verbs="Delete,Get,Post,Put">
@@ -125,7 +125,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 Save the file.  The Custom Tool will generate the multi-user, in-memory database for you.  Next we'll create the RESTful API that accesses the database.
 
-## Step 9
+## Step 10
 
 Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
@@ -133,6 +133,26 @@ Select the **DataModel.xsd** you just created and enter **RestApiGenerator** as 
 
 ![](https://i.imgur.com/dKaItL4.png)
 
-## Step 10
+## Step 11
+
+At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you should access to a local or remote version of SQL Server.
+
+Change the _ConfigureService_ method in **Startup.cs** so that it looks like this:
+
+`        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddDbContext<DataModelContext>(
+                options => options.UseSqlServer(this.Configuration.GetConnectionString("SqlServerConnection")), ServiceLifetime.Transient, ServiceLifetime.Transient);
+
+            services.AddSingleton<DataModel>();
+
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+        }
+`
+This instructs the Dependency Injection container how to build our data model and the DbContext we'll use to communicate with the database.
+
+
+## Step 11
 
 That's it!  You should be able to compile and run this as a web service now.  Just hit F5.
