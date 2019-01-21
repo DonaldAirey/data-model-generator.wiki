@@ -4,11 +4,11 @@ In order to run this tutorial, you'll need administrator access to an SQL Server
 
 ## Step 1
 
-In Visual Studio, Select **Tools >  Extensions and Updates**:
+In Visual Studio, Select **Tools >  Extensions and Updates...**:
 
 ![](https://i.imgur.com/eAncjOE.png)
 
-Search the Online Visual Studio Marketplace for Data Model Generator.  Select it
+Search the **Online > Visual Studio Marketplace** for **Data Model Generator**.  Select it
 and install.
 
 ![](https://i.imgur.com/BVXh6XG.png)
