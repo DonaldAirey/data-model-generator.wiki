@@ -50,7 +50,7 @@ Right-Click on the **WebApplication1** project and **Add > New Item** to the pro
 
 ![](https://i.imgur.com/lAcWOJ3.png)
 
-Select **ASP.NET Core > Data > XML File** and change the name to _DataModel.xsd_ (Note that you should change the extension.  Everything will work fine with an XML extension, but the XSD extension will allow the Visual Studio Designer to recognize this as a Schema file).
+Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd** (Note that you should change the extension.  Everything will work fine with an XML extension, but the XSD extension will allow the Visual Studio Designer to recognize this as a Schema file).
 
 ![](https://i.imgur.com/INtnL96.png)
 
