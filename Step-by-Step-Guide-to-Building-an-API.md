@@ -1,5 +1,9 @@
 # Step-By-Step Guide
 
+##Prerequisites
+
+In order to run this tutorial, you'll need administrator access to an SQL Server database.
+
 ## Step 1
 
 In Visual Studio, Select `Tools >  Extensions and Updates`:
