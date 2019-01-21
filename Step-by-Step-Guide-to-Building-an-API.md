@@ -4,7 +4,7 @@ In order to run this tutorial, you'll need administrator access to an SQL Server
 
 ## Step 1
 
-In Visual Studio, Select `Tools >  Extensions and Updates`:
+In Visual Studio, Select **Tools >  Extensions and Updates**:
 
 ![](https://i.imgur.com/eAncjOE.png)
 
