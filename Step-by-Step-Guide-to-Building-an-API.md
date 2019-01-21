@@ -151,9 +151,31 @@ public void ConfigureServices(IServiceCollection services)
     services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
 }
 ```
-This instructs the Dependency Injection container how to build our data model and the DbContext we'll use to communicate with the database.
+This instructs the Dependency Injection container how to build and use our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
 
+  "ConnectionStrings": {
+    "SqlServerConnection": "Data Source=.;Initial Catalog='WebApplication1';Integrated Security=True"
+  }
 
-## Step 11
+Compile the solution using Ctrl+Shift+B.
+
+## Step 12
+
+The generated code contains a complete description of the entities and their relations that Entity Framework can use to build the persistent database.  Open up the Package Manager Console with **Tools > NuGet Package Manager > Package Manager Console** and type:
+
+![](https://i.imgur.com/uFGIAkZ.png)
+
+When that task has completed, update the database with this new migration with:
+
+![](https://i.imgur.com/b2ocgwi.png)
+
+## Step 13
+
+Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the Solution Explorer and click on 'Properties'.  Select the **Debug** tab on the right and enter "api/Customers" in the **Launch browser** setting:
+
+![](https://i.imgur.com/Koscrrr.png)
+
+## Step 13
 
 That's it!  You should be able to compile and run this as a web service now.  Just hit F5.
+
