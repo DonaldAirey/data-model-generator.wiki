@@ -187,7 +187,7 @@ namespace WebApplication1
     }
 }
 ```
-This instructs the Dependency Injection container how to build and use our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
+This instructs the Web Service's Dependency Injection container how to build and instantiate our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
 
 ```json
   "ConnectionStrings": {
@@ -209,7 +209,7 @@ When that task has completed, update the database with this new migration with:
 
 ## Step 12
 
-Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the Solution Explorer and click on 'Properties'.  Select the **Debug** tab on the right and enter "api/Customers" in the **Launch browser** setting:
+Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the Solution Explorer and click on 'Properties'.  Select the **Debug** tab on the right and enter "api/customers" in the **Launch browser** setting:
 
 ![](https://i.imgur.com/Koscrrr.png)
 
