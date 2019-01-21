@@ -137,18 +137,54 @@ Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGene
 
 At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you'll need access to a local or remote version of SQL Server.
 
-Change the _ConfigureService_ method in **Startup.cs** so that it looks like this:
+Cut and paste the following code into **Startup.cs**:
 
 ```csharp
-// This method gets called by the runtime. Use this method to add services to the container.
-public void ConfigureServices(IServiceCollection services)
+namespace WebApplication1
 {
-    services.AddDbContext<DataModelContext>(
-        options => options.UseSqlServer(this.Configuration.GetConnectionString("SqlServerConnection")),
-            ServiceLifetime.Transient,
-            ServiceLifetime.Transient);
-    services.AddSingleton<DataModel>();
-    services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+    using Microsoft.AspNetCore.Builder;
+    using Microsoft.AspNetCore.Hosting;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.Configuration;
+    using Microsoft.Extensions.DependencyInjection;
+
+    public class Startup
+    {
+        public Startup(IConfiguration configuration)
+        {
+            Configuration = configuration;
+        }
+
+        public IConfiguration Configuration { get; }
+
+        // This method gets called by the runtime. Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddDbContext<DataModelContext>(
+                options => options.UseSqlServer(this.Configuration.GetConnectionString("SqlServerConnection")),
+                    ServiceLifetime.Transient,
+                    ServiceLifetime.Transient);
+            services.AddSingleton<DataModel>();
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+        }
+        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        {
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+            else
+            {
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseMvc();
+        }
+    }
 }
 ```
 This instructs the Dependency Injection container how to build and use our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
