@@ -153,11 +153,11 @@ public void ConfigureServices(IServiceCollection services)
 ```
 This instructs the Dependency Injection container how to build and use our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
 
-'''json
+```json
   "ConnectionStrings": {
     "SqlServerConnection": "Data Source=.;Initial Catalog='WebApplication1';Integrated Security=True"
   }
-'''
+```
 
 Compile the solution using Ctrl+Shift+B.
 
