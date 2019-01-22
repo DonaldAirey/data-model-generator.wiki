@@ -223,11 +223,13 @@ Now let's put some data in our web service using our generated RESTful API.  Ope
 
 Click on the **Body** tab and select **RAW** and **JSON (application/json)** from the drop-down.  Now take the following JSON data and paste it into the body of the message:
 
-''''JSON
+```json
 [
   { "name": "Marry Shelly" },
   { "name": "Jim Jones" },
   { "name": "Alice Cooper" },
   { "name": "George Martin" }
 ]
-''''
+```
+Your Postman screen should look like this:
+
