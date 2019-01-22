@@ -1,5 +1,7 @@
 # Step-By-Step Guide
 
+This guide will take you through the steps of quickly building an in-memory cache and a RESTful API on top of an Entity Framework Core data model.  When you're through, you'll have a persistent, in-memory data model that you can access through a full-featured REST API and all of it is automatically generated from an XSD description of your database.
+
 In order to run this tutorial, you'll need administrator access to an SQL Server database.
 
 ## Step 1
