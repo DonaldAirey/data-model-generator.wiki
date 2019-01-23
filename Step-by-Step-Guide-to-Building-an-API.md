@@ -228,9 +228,11 @@ Click on the **Body** tab and select **RAW** and **JSON (application/json)** fro
 ```json
 [
   { "name": "Marry Shelly" },
-  { "name": "Jim Jones" },
-  { "name": "Alice Cooper" },
-  { "name": "George Martin" }
+  { "name": "Earnest Hemingway" },
+  { "name": "William Gibson" },
+  { "name": "Henry Miller" },
+  { "name": "R. L. Corey" },
+  { "name": "George R. R. Martin" }
 ]
 ```
 Your Postman screen should look like this:
