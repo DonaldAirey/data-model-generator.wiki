@@ -197,7 +197,7 @@ This instructs the Web Service's Dependency Injection container how to build and
   }
 ```
 
-Compile the solution using Ctrl+Shift+B.
+Build the solution using Ctrl+Shift+B.
 
 ## Step 11
 
