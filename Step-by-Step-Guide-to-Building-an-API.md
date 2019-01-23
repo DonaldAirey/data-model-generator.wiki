@@ -211,7 +211,7 @@ When that task has completed, update the database with this new migration with:
 
 ## Step 12
 
-Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the Solution Explorer and click on 'Properties'.  Select the **Debug** tab on the right and enter "api/customers" in the **Launch browser** setting:
+Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the **Solution Explorer** and click on **Properties**.  Select the **Debug** tab on the right and enter "api/customers" in the **Launch browser** setting:
 
 ![](https://i.imgur.com/Koscrrr.png)
 
