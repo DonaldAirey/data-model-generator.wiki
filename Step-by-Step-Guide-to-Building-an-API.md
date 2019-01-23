@@ -133,7 +133,7 @@ Give each of the schema files a custom tool to execute.  Select the _DataModel.x
 
 Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Your project should now look like this:
 
-![](https://i.imgur.com/dKaItL4.png)
+![](https://i.imgur.com/osEPPSo.png)
 
 ## Step 10
 
