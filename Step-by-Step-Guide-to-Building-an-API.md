@@ -20,7 +20,7 @@ You'll need to exit out of Visual Studio and then start it back up to install th
 
 ## Step 3
 
-Create a new project.
+Create a new project. **File > New > Project**
 
 ![](https://i.imgur.com/LG5BARb.png)
 
