@@ -197,7 +197,7 @@ This instructs the Web Service's Dependency Injection container how to build and
   }
 ```
 
-Build the solution using Ctrl+Shift+B.
+Build the solution using **Ctrl+Shift+B**.
 
 ## Step 11
 
@@ -217,7 +217,7 @@ Now, update your debugger settings to display the Customer records by default wh
 
 ## Step 13
 
-That's it!  You now have a fully functional, cached Web Service you can access through a RESTful API.  Just hit F5.
+That's it!  You now have a fully functional, cached Web Service you can access through a RESTful API.  Just hit **F5**.
 
 ## Step 14
 
