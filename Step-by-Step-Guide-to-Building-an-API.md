@@ -221,7 +221,7 @@ That's it!  You now have a fully functional, cached Web Service you can access t
 
 ## Step 14
 
-Now let's put some data in our web service using our generated RESTful API.  Open up some HTTP utility tool like Postman (you can download that [here](https://www.getpostman.com/downloads/).)  Set the HTTP verb to be **POST** and copy the URL from the browser that the debugger opened (**https://localhost:<port>/api/customers**) and paste it into the address line.
+Now let's import some data to our web service using our generated RESTful API.  Open up some HTTP Utility Tool like **Postman** (you can download that [here](https://www.getpostman.com/downloads/).)  Set the HTTP verb to be **POST** and copy the URL from the browser that the debugger opened (**https://localhost:PORT#/api/customers**) and paste it into the address line.
 
 Click on the **Body** tab and select **RAW** and **JSON (application/json)** from the drop-down.  Now take the following JSON data and paste it into the body of the message:
 
