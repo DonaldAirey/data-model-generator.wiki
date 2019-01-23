@@ -239,4 +239,6 @@ Your Postman screen should look like this:
 
 ![](https://i.imgur.com/zM5dBYK.png)
 
-Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records read from the cache.
+Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.
+
+In our next tutorial, we'll cover the basics of importing data with external keys.
