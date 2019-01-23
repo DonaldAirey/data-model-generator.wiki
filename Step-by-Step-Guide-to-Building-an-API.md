@@ -24,7 +24,7 @@ Create a new project. **File > New > Project**
 
 ![](https://i.imgur.com/LG5BARb.png)
 
-We're going to create a new **ASP.NET Core Web Application** project called **WebApplication1**.
+In the **New Project** form, select **Installed > Visual C# > .NET Core**. We're going to create a new **ASP.NET Core Web Application** project called **WebApplication1**.
 
 ![](https://i.imgur.com/3R3zyjd.png)
 
