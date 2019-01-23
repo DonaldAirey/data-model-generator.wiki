@@ -131,7 +131,7 @@ Give each of the schema files a custom tool to execute.  Select the _DataModel.x
 
 ![](https://i.imgur.com/dsDWt7a.png)
 
-Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Enter **WebApplication1** for the tool namespace.  You'll need to right click on the **DataModel.xsd** in the **Controllers** directory and select **Run Custom Tool** to force Visual Studio to apply the namespace change.  _The two modules must be in the same namespace in order to reference each other, so it's important to perform this step._  Your project should now look like this:
+Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Your project should now look like this:
 
 ![](https://i.imgur.com/dKaItL4.png)
 
