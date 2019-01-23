@@ -203,11 +203,11 @@ Build the solution using Ctrl+Shift+B.
 
 The generated code contains a complete description of the entities and their relations that Entity Framework can use to build the persistent database.  Open up the Package Manager Console with **Tools > NuGet Package Manager > Package Manager Console** and type:
 
-![](https://i.imgur.com/uFGIAkZ.png)
+![](https://i.imgur.com/VOVify7.png)
 
 When that task has completed, update the database with this new migration with:
 
-![](https://i.imgur.com/b2ocgwi.png)
+![](https://i.imgur.com/aqvgXXg.png)
 
 ## Step 12
 
