@@ -7,3 +7,6 @@ Creating and maintaining a complex data model and the RESTful API is a snap.  Yo
 Advanced engineers will find a fully-featured set of primitives for building smart transactions which can significantly reduce the stress on your database applications.  The in-memory data model will act like a traffic cop to your relational database back-end and allows you to program around scenarios that would deadlock an ordinary ORM.  With the proper design, you can expect to reach the maximum TPS rating on your database servers even with heavy real-time reads on your front end.
  
 The **Data Model Generator** is the perfect compliment to **Entity Framework**.  New and existing designs will benefit from the power of automatically generated Entities, DbSets and their relations.  You'll no longer have to maintain your RESTful API by hand and you get the power and speed of a multi-user, in memory database.
+
+**Support**
+This is an active product and we're happy to support you and get your feedback.  Please send any questions or comments to: support@gammafour.com.
