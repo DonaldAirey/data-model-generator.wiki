@@ -8,5 +8,5 @@ Advanced engineers will find a fully-featured set of primitives for building sma
  
 The **Data Model Generator** is the perfect compliment to **Entity Framework**.  New and existing designs will benefit from the power of automatically generated Entities, DbSets and their relations.  You'll no longer have to maintain your RESTful API by hand and you get the power and speed of a multi-user, in memory database.
 
-**Support**
+## Support
 This is an active product and we're happy to support you and get your feedback.  Please send any questions or comments to: support@gammafour.com.
