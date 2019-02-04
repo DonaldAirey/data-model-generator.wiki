@@ -62,8 +62,8 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<xs:schema id="Domain" targetNamespace="http://tempuri.org/Domain.xsd" xmlns="http://tempuri.org/Domain.xsd" xmlns:mstns="http://tempuri.org/Domain.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gfdata="urn:schemas-gamma-four-com:xml-gfdata">
-  <xs:element name="Domain">
+<xs:schema id="DataModel" targetNamespace="http://tempuri.org/DataModel.xsd" xmlns="http://tempuri.org/DataModel.xsd" xmlns:mstns="http://tempuri.org/DataModel.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:gfdata="urn:schemas-gamma-four-com:xml-gfdata">
+  <xs:element name="DataModel">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
         <xs:element name="Customer" gfdata:verbs="Delete,Get,Post,Put">
