@@ -202,7 +202,8 @@ This instructs the Web Service's Dependency Injection container how to build and
     }
   },
   "AllowedHosts": "*"
-}```
+}
+```
 
 Build the solution using **Ctrl+Shift+B**.
 
