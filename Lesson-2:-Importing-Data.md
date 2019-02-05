@@ -1,0 +1,2 @@
+## Importing Data
+Now that we have some data in our cached database, let's try to build a more practical Web API.  If you haven't already, build the project in our [first lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-1:-Step-by-Step-Guide-to-Building-a-simple-API).
