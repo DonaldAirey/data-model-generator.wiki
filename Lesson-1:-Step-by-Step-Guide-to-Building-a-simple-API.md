@@ -247,7 +247,8 @@ Your Postman screen should look like this:
 
 ![](https://i.imgur.com/xSPyl5D.png)
 
-Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.  Now we're going to add some products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
+Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.
+For the last step, we're going to add some products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
 
 ```json
 [
