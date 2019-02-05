@@ -257,11 +257,15 @@ For the last step, we're going to add some products.  Select a new tab in PostMa
   { "name": "Duct Tape" },
   { "name": "Pitch Fork" },
   { "name": "Ladder" },
-  { "name": "4 x 4 Post" }
-  { "name": "Blue Paint - 1 Gal." }
+  { "name": "4 x 4 Post" },
+  { "name": "Blue Paint - 1 Gal." },
   { "name": "40 W Light Bulb" }
 ]
 ```
-Hit the **Send** button and you should get back a **200 OK**.  Verify this by going to the browser and selecting the products URL from the exercise above.
+Hit the **Send** button and you should get back a **200 OK**.  Verify this by going to the browser and selecting the products URL from the exercise above.  Your browser should look like this:
+
+![](https://i.imgur.com/O57MT8N.png)
+
+Verify to yourself that this is persistent by shutting down the application and starting it back up again.
 
 In our [second lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-2:-Importing-Data), we'll cover the basics of importing data with external keys.
