@@ -48,7 +48,7 @@ Add the **Microsoft.EntityFrameworkCore** and **GammaFour.Data** packages using 
 
 ## Step 6
 
-Right-Click on the **WebApplication1** project and **Add > New Item** to the project.
+Right-Click on the **WebApplication1** project in the **Solution Explorer** pane and **Add > New Item** to the project.
 
 ![](https://i.imgur.com/lAcWOJ3.png)
 
