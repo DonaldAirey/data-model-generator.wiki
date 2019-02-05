@@ -192,10 +192,17 @@ namespace WebApplication1
 This instructs the Web Service's Dependency Injection container how to build and instantiate our data model and the DbContext we'll use to communicate with the database.  We'll also need an SQL connection string.  Place the following in your **appSettings.json** file (this assumes you have a local Db):
 
 ```json
+{
   "ConnectionStrings": {
     "SqlServerConnection": "Data Source=.;Initial Catalog='WebApplication1';Integrated Security=True"
-  }
-```
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}```
 
 Build the solution using **Ctrl+Shift+B**.
 
