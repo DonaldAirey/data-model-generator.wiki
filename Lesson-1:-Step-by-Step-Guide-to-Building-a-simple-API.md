@@ -262,7 +262,11 @@ For the last step, we're going to add some products.  Select a new tab in PostMa
   { "name": "40 W Light Bulb" }
 ]
 ```
-Hit the **Send** button and you should get back a **200 OK**.  Verify this by going to the browser and selecting the products URL from the exercise above.  Your browser should look like this:
+Your PostMan form should look like this:
+
+![](https://i.imgur.com/chDB1E4.png)
+
+Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
 
 ![](https://i.imgur.com/O57MT8N.png)
 
