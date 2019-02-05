@@ -272,4 +272,6 @@ Hit the **Send** button and you should get back a **200 OK** again.  Verify this
 
 Verify to yourself that this is persistent by shutting down the application and starting it back up again.
 
-In our [second lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-2:-Importing-Data), we'll cover the basics of importing data with external keys.
+It would be nice to finish off this demonstration by adding some orders, but there's a problem: unless we know the internal identifiers given to our records when we added them (e.g. customerId, productId), there's no way to construct a JSON message that references a customer or product.  Though we could query the database now and write down those numbers, it's a bad idea to expect *auto-generated* numbers to be the same each time you load a database.
+
+In our [second lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-2:-Importing-Data), we'll cover the basics of creating external keys and importing data.
