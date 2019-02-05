@@ -247,6 +247,20 @@ Your Postman screen should look like this:
 
 ![](https://i.imgur.com/xSPyl5D.png)
 
-Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.
+Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.  Now we're going to add some products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
+
+```json
+[
+  { "name": "Dog Brush" },
+  { "name": "Yellow Bucket" },
+  { "name": "Duct Tape" },
+  { "name": "Pitch Fork" },
+  { "name": "Ladder" },
+  { "name": "4 x 4 Post" }
+  { "name": "Blue Paint - 1 Gal." }
+  { "name": "40 W Light Bulb" }
+]
+```
+Hit the **Send** button and you should get back a **200 OK**.  Verify this by going to the browser and selecting the products URL from the exercise above.
 
 In our [second lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-2:-Importing-Data), we'll cover the basics of importing data with external keys.
