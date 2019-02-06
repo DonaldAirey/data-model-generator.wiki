@@ -2,7 +2,7 @@ We're going to build on our example from Lesson 2 and construct a query from the
 
 ## Step 1
 
-You may have noticed a notation on the tables in our schema.
+You may have noticed the **verbs** attribute on the tables in our schema.
 
 ```xml
 <xs:element name="Product" gfdata:verbs="Delete,Get,Post,Put">
@@ -16,13 +16,13 @@ You may have noticed a notation on the tables in our schema.
   </xs:complexType>
 </xs:element>
 ```
-The **verbs** attribute is an instruction telling the generator what RESTful verbs to support on the controller.  The generated handler for the **Get** verb will give a simple dump of the table.  For this lesson, we're going to create a more useful view.
+This attribute is an instruction telling the generator what RESTful verb handlers to generate on the controller.  The generated handler for the **Get** verb will give a simple query of the tables values.  For this lesson, we're going to create a more useful view.
 
-In the **Solution Explorer** right-click on the **Data Model.xsd** file under the **Controllers** sub-directory.  Select **Open With...** and select **XML (Text) Editor**.  This may be your default already, in which case you can just open the file for editing.
+In the **Solution Explorer** right-click on the **Data Model.xsd** file under the **Controllers** sub-directory.  Select **Open With...** and select **XML (Text) Editor** (if this is already your default, you can just open the file for editing).
 
 ![](https://i.imgur.com/rXMZ5gE.png)
 
-Find the description of the *Orders* table and remove **Get** verb.  It should look like this.
+Find the description of the *Orders* table and remove **Get** verb.  It should look like this when you're through.
 ````xml
         <xs:element name="Order" gfdata:verbs="Delete,Post,Put">
           <xs:complexType>
@@ -35,3 +35,12 @@ Find the description of the *Orders* table and remove **Get** verb.  It should l
           </xs:complexType>
         </xs:element>
 ````
+Save the file with **Ctrl+S**.  This will generate the RESTful API without the **Get** verb for **Orders**.
+## Step 2
+If you click on the generated **Data Model.Designer.cs** file, you can examine the generated code.  Search for the **OrdersController**.  Notice that all the controllers are *partial* classes.  This means we can augment any controller with customized verbs if we don't like the default handling.  We're going to supply a custom handler for the **Get** verb that will return a more useful view of the data.
+
+Right Click on the **Controllers** sub-directory in the **Solution Explorer**.  Select **Add > Class...**.
+
+![](https://i.imgur.com/9GdzBGn.png)
+
+Enter **OrdersController** for the name and press **Save**.
