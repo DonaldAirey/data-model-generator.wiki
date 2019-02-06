@@ -295,21 +295,23 @@ Your **Postman** form should look like this:
 
 ![](https://i.imgur.com/HChXUIt.png)
 
-Hit the **Send** button.  We've now added three items to the order for *Mary Shelley*: one dog brush, three yellow bucket and five light bulb.
+Hit the **Send** button.  We've now added three items to the order for *Mary Shelley*: one dog brush, three yellow buckets and five light bulbs.
 
 ## What's Going On Here
 
-Let's take a look at the JSON we used to import these records.  The internal key is an auto-generated integer, chosen because of the speed of looking up records and the fact that it increases monotonically.  Because it's auto-generated, we have no idea what the key for any give record will be ahead of time.  We won't know until we actually create the record and that doesn't help an external system or a script.
+Let's take a look at the JSON we used to import these records.  The internal key is an auto-generated integer, chosen for speed and because it increases monotonically.  Because it's auto-generated, we have no idea what the key for any give record will be ahead of time.  We won't know until we actually create the record and that doesn't help an external system or a script.
 
 ```json
-{
-  "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
-  "productId": { "productExternalKey": { "mnemonic": "DBRUSH" } }
-}
+  {
+    "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
+    "productId": { "productExternalKey": { "mnemonic": "DBRUSH" } },
+    "quantity": 1
+  },
 ```
 
-
-The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done; the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key in the parent table for the value, then the lookup is performed on that table and the internal key replaces incoming parameter for the, say, customer identifier.  So even though we didn't know the internal identifier of the customer or product, we can reference them symbolically in a script.
+The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done; the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key on the parent table as the value, then the lookup is performed on that table and the internal key replaces incoming parameter for the, say, customer identifier.  So even though we didn't know the internal identifier of the customer or product, we can reference them symbolically in a script.
 
 This is a powerful, extensive mechanism that can be used to import and script data.  Best of all, the translation is generated for you.  All that you need to focus on is providing unique keys on your table that translate the outside world for you.
+
+In our next lesson we'll put all this together and query the in-memory data model for a complete order.
 
