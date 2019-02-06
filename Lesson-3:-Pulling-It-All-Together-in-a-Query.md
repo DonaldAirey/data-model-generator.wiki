@@ -44,3 +44,58 @@ Right Click on the **Controllers** sub-directory in the **Solution Explorer**.  
 ![](https://i.imgur.com/9GdzBGn.png)
 
 Enter **OrdersController** for the name and press **Save**.
+
+Copy this text and paste it into the module you just created.
+
+````C#
+namespace WebApplication2.Controllers
+{
+    using System.Collections.Generic;
+    using System.Threading.Tasks;
+    using System.Transactions;
+    using Microsoft.AspNetCore.Mvc;
+
+    /// <summary>
+    /// Controller for <see cref="Order"/> records.
+    /// </summary>
+    public partial class OrdersController : ControllerBase
+    {
+        /// <summary>
+        /// Gets a list of <see cref="Order"/> records.
+        /// </summary>
+        /// <returns>A list of <see cref="Order"/> records.</returns>
+        [HttpGet]
+        public async Task<IActionResult> GetOrders()
+        {
+            if (!this.ModelState.IsValid)
+            {
+                return this.BadRequest(this.ModelState);
+            }
+
+            List<object> orders = new List<object>();
+            using (TransactionScope transactionScope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+            {
+                await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                HashSet<Product> products = new HashSet<Product>();
+                foreach (Order order in this.dataModel.Orders)
+                {
+                    await order.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                    Product product = order.Product;
+                    if (products.Contains(product))
+                    {
+                        await product.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                        products.Add(product);
+                    }
+
+                    orders.Add(new { order.Quantity, product.Name, product.Price, Total = order.Quantity * (decimal)product.Price });
+                }
+
+                return this.Ok(orders);
+            }
+        }
+    }
+}
+````
+
