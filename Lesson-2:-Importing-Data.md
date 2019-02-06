@@ -235,7 +235,7 @@ Click on the **Body** tab and select **RAW** and **JSON (application/json)** fro
 
 ```json
 [
-  { "mnemonic": "MS", "name": "Marry Shelly" },
+  { "mnemonic": "MS", "name": "Marry Shelley" },
   { "mnemonic": "EH", "name": "Ernest Hemingway" },
   { "mnemonic": "WG", "name": "William Gibson" },
   { "mnemonic": "HM", "name": "Henry Miller" },
@@ -295,7 +295,7 @@ Your **Postman** form should look like this:
 
 ![](https://i.imgur.com/HChXUIt.png)
 
-Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, three yellow bucket and five light bulb.
+Hit the **Send** button.  We've now added three items to the order for *Mary Shelley*: one dog brush, three yellow bucket and five light bulb.
 
 ## What's Going On Here
 
