@@ -1,5 +1,5 @@
 ## Importing Data
-In this lesson we're going to cover the basics of a very powerful feature of the **RestApiGenerator**: resolving external identifiers.  Inside the database, you want to chose an primary key based on performance or cost, you don't want to chose it based on how readable it is.  This is at odds with importing data from files or external systems that likely have no idea what you're using in your database for a primary key.  The solution to this problem is external identifiers as unique keys.  Each table that loads data from an outside source has a key that is native to that source, or a human-readable key for scripted files.  Our generated API will make the translation between the outside key and the internal key for you!
+In this lesson we're going to cover the basics of a very powerful feature of the **RestApiGenerator**: resolving  identifiers when importing data.  Inside a database you want to choose an primary key based on performance or cost, you don't want to chose it based on how readable it is or how it was used in a legacy database.  A key chosen for performance -- particularly auto-generated keys -- aren't compatible with a key used to importing data from files or external systems that have no knowledge of your internal primary keys.  The solution to this problem is external identifiers as unique keys.  Each table that loads data from an outside source has a key that is native to that source, or a human-readable key for scripted files.  Our generated REST API will make the translation between the outside key and the internal key for you!
 
 ## Step 1
 If you haven't already installed the **Data Model Generator** extension, go to Lesson 1 and follow steps 1 and 2.
@@ -293,4 +293,10 @@ Your **Postman** form should look like this:
 ![](https://i.imgur.com/gMjb4xE.png)
 
 Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, one yellow bucket and one light bulb.
+
+## What's Going On Here
+
+Let's take a look at the JSON we used to import these records.  The internal key is an auto-generated integer, chosen because of the speed of looking up records and the fact that it increases monotonically.  Because it's auto-generated, we have no idea what the key for any give record will be ahead of time.  We won't know until we actually create the record and that doesn't help an external system or a script.
+The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done, the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key in the parent table for the value, then the lookup is performed and the internal key replaces the instructions to find a parent using a unique key.
+This is a powerful, extensive mechanism that can be used to import and script data from any number of sources, and still chose internal keys based on your need for speed or storage.  Best of all, it's generated for you.  All that you need to focus on is providing unique keys on your table to make the translation between the outside world and your internal keys.
 
