@@ -75,17 +75,17 @@ namespace WebApplication2.Controllers
             List<object> orders = new List<object>();
             using (TransactionScope transactionScope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
             {
-                await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
-                await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
-                await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout);
+                await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout);
+                await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout);
                 HashSet<Product> products = new HashSet<Product>();
                 foreach (Order order in this.dataModel.Orders)
                 {
-                    await order.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                    await order.Lock.EnterReadLockAsync(this.lockTimeout);
                     Product product = order.Product;
                     if (products.Contains(product))
                     {
-                        await product.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+                        await product.Lock.EnterReadLockAsync(this.lockTimeout);
                         products.Add(product);
                     }
 
@@ -114,8 +114,10 @@ Lets go back to the code we pasted into the **OrdersController**.
 ````
 All actions inside the **ServerDataModel** are transactions.  This ensures that data that is committed to the in-memory database is also committed to the relational database (or it is completely rolled back).
 ````C#
-        await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
-        await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
-        await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout).ConfigureAwait(false);
+        await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout);
+        await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout);
+        await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout);
 ````
-All objects in the in-memory database have *Read/Write* locks on them.  You must enter a *Read* lock before you can read anything from a table, index, foreign index or row.  Failure to enter the lock before reading can lead to corrupted results as another thread may be writing while you're reading.  The parameter to this call is the maximum amount of time you're willing to wait (-1 means wait forever).  And the **ConfigureAwait** tells Windows that you're alright with the execution continuing on a different thread when this method returns.  Note also that we're locking the foreign index between the **Products** and the **Orders** tables.  We read this index to find the parent record, so it needs a lock on it as well.
+All objects in the in-memory database have *Read/Write* locks on them.  You must enter a *Read* lock before you can read anything from a table, index, foreign index or row.  Failure to enter the lock before reading can lead to corrupted results as another thread may be writing while you're reading.
+
+The parameter to this call is the maximum amount of time you're willing to wait (-1 means wait forever).  Note that we're locking the foreign index from the **Products** into the **Orders** tables.  We read this index to find the parent record, so it needs a lock on it as well.
