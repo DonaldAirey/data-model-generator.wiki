@@ -270,7 +270,9 @@ Hit the **Send** button and you should get back a **200 OK** again.  Verify this
 
 ![](https://i.imgur.com/lygFF3r.png)
 
-Now that we have unique external keys on our customers and products, we can import orders from the outside world. For this lesson we're going to import from scripted JSON records via **Postman**.  Open up a new tab in **Postman**, set the request type to **POST**, copy the URL for the orders into the form: https://localhost:PORT#/api/orders. Click on the Body tab and select **RAW** and **JSON (application/json)**.  Then select the text below and past it into the body of the message:
+## Step 14
+
+Now that we have unique external keys on our customers and products, we can import orders from the outside world. For this step we're going to import from scripted JSON records via **Postman**.  Open up a new tab in **Postman**, set the request type to **POST**, copy the URL for the orders into the form: https://localhost:PORT#/api/orders. Click on the Body tab and select **RAW** and **JSON (application/json)**.  Then select the text below and past it into the body of the message:
 
 ```json
 [
