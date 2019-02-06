@@ -268,6 +268,30 @@ Your PostMan form should look like this:
 
 Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
 
+![](https://i.imgur.com/C9q2Hoi.png)
 
+Now that we have unique external keys on our customers and products, we can import orders from the outside world. We do this with our JSON records.  Open up a new tab in **Postman*, set the request type to **POST**, copy the URL for the orders into the form: https://localhost:PORT#/api/orders. Click on the Body tab and select **RAW** and **JSON (application/json)**.  Then select the text below and past it into the body of the message:
 
+```json
+[
+[
+  {
+    "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
+    "productId": { "productExternalKey": { "mnemonic": "DBRUSH" } }
+  },
+  {
+    "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
+    "productId": { "productExternalKey": { "mnemonic": "YBUCKET" } }
+  },
+  {
+    "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
+    "productId": { "productExternalKey": { "mnemonic": "LBULB40W" } }
+  }
+]
+```
+Your **Postman** form should look like this:
+
+![](https://i.imgur.com/IZ1R9zu.png)
+
+Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, one yellow bucket and one light bulb.
 
