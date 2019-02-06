@@ -236,7 +236,7 @@ Click on the **Body** tab and select **RAW** and **JSON (application/json)** fro
 ```json
 [
   { "mnemonic": "MS", "name": "Marry Shelly" },
-  { "mnemonic": "EH", "name": "Earnest Hemingway" },
+  { "mnemonic": "EH", "name": "Ernest Hemingway" },
   { "mnemonic": "WG", "name": "William Gibson" },
   { "mnemonic": "HM", "name": "Henry Miller" },
   { "mnemonic": "RLC", "name": "R. L. Corey" },
@@ -248,7 +248,7 @@ Your Postman screen should look like this:
 ![](https://i.imgur.com/VByzhW4.png)
 
 Hit the **Send** button.  You'll get back a 200 OK status.  Now go to your web browser and hit **F5** and you'll see your records stored in the cache and on the database server.
-Now add our set of products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
+Now add our set of products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Click on the **Body** tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
 
 ```json
 [
@@ -293,9 +293,9 @@ Now that we have unique external keys on our customers and products, we can impo
 ```
 Your **Postman** form should look like this:
 
-![](https://i.imgur.com/gMjb4xE.png)
+![](https://i.imgur.com/HChXUIt.png)
 
-Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, one yellow bucket and one light bulb.
+Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, three yellow bucket and five light bulb.
 
 ## What's Going On Here
 
