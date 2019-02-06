@@ -42,6 +42,8 @@ Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd
 
 ![](https://i.imgur.com/epBzPz1.png)
 
+Hit the **Add** button.
+
 ## Step 6
 
 Copy and paste this source into the **DataModel.xsd** file that you just created.
