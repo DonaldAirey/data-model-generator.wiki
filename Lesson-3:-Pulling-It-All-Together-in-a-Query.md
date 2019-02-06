@@ -143,7 +143,9 @@ Once the resources have been locked for reading, we can join the **Orders** to t
 
 ## Step 4
 
-With the browser still showing our orders, let's open **Postman** back up and change the price of a product.  Select a new tab in **Postman** and select **Put** as the verb as we're going to be updating an existing resource this time.  Use the following URL for the **Put** operation: https://localhost:PORT#/api/products/productExternalKey/LBULB40W .  As with the other lessons, we need to select **Body** **Raw** **JSON(application/JSON)** to specify the format of the body.  Now copy and paste this record into the body of the request:
+With the browser still showing our orders, let's open **Postman** back up and change the price of a product.  Select a new tab in **Postman** and select **Put** as the verb as we're going to be updating an existing resource this time.  Use the following URL for the **Put** operation: https://localhost:PORT#/api/products/productExternalKey/LBULB40W.  In the context of a REST Resource Address, this URL specifies the unique index and the unique key value where the resource can be found.
+
+As with the other lessons, we need to select **Body** **Raw** **JSON(application/JSON)** to specify the format of the body.  Now copy and paste this record into the body of the request:
 ````xml
 {
     "mnemonic": "LBULB40W",
@@ -151,4 +153,12 @@ With the browser still showing our orders, let's open **Postman** back up and ch
     "price": 0.99
 }
 ````
+Your **Postman** form should look like this:
 
+![](https://i.imgur.com/j0xHn5l.png)
+
+How hit the **Send** button.  You should get back a status of **200 OK**.  Switch back to the browser started by the IDE when you debugged your application.  Hit the *F5* key or refresh button and you'll see the change propagate through the report.
+
+![](https://i.imgur.com/tCX39iN.png) 
+
+This is the real power of the *Data Model Generator* tool and what separates it from ordinary ORMs: this query didn't access the relational database.  It was served directly from memory.  You can verify this by examining the **Output** pane in your IDE.  When you execute some operation on the relational database you'll see the query in the Output window.  Clear out the output window and perform this exercise again, changing the price in the **Postman** form and hit **Send**.  Before refreshing your browser, clear the output window in the IDE.  After you've refreshed, go back and look at the Output window: no SQL was executed when servicing this query!
