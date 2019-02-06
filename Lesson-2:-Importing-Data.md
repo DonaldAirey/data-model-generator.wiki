@@ -252,39 +252,42 @@ Now add our set of products.  Select a new tab in PostMan and select **POST** fo
 
 ```json
 [
-  { "mnemonic": "DBRUSH", "name": "Dog Brush" },
-  { "mnemonic": "YBUCKET", "name": "Yellow Bucket" },
-  { "mnemonic": "GDTAPE", "name": "Gray Duct Tape" },
-  { "mnemonic": "PF", "name": "Pitch Fork" },
-  { "mnemonic": "LADDER12", "name": "12' Ladder" },
-  { "mnemonic": "POST844", "name": "8' x 4 x 4 Post" },
-  { "mnemonic": "BPAINT1", "name": "Blue Paint - 1 Gal." },
-  { "mnemonic": "LBULB40W", "name": "40 W Light Bulb" }
+  { "mnemonic": "DBRUSH", "name": "Dog Brush", "price": 15.99 },
+  { "mnemonic": "YBUCKET", "name": "Yellow Bucket", "price": 8.49 },
+  { "mnemonic": "GDTAPE", "name": "Gray Duct Tape", "price": 3.99 },
+  { "mnemonic": "PF", "name": "Pitch Fork", "price": 28.59 },
+  { "mnemonic": "LADDER12", "name": "12' Ladder", "price": 67.99 },
+  { "mnemonic": "POST844", "name": "8' x 4 x 4 Post", "price": 8.99 },
+  { "mnemonic": "BPAINT1", "name": "Blue Paint - 1 Gal.", "price": 23.49 },
+  { "mnemonic": "LBULB40W", "name": "40 W Light Bulb", "price": 2.99 }
 ]
 ```
 Your PostMan form should look like this:
 
-![](https://i.imgur.com/o7VW1LK.png)
+![](https://i.imgur.com/GKZwpAp.png)
 
-Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
+Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser that was started by your IDE and navigating to the products URL from the exercise above.  Your browser should look like this:
 
-![](https://i.imgur.com/C9q2Hoi.png)
+![](https://i.imgur.com/lygFF3r.png)
 
-Now that we have unique external keys on our customers and products, we can import orders from the outside world. We do this with our JSON records.  Open up a new tab in **Postman**, set the request type to **POST**, copy the URL for the orders into the form: https://localhost:PORT#/api/orders. Click on the Body tab and select **RAW** and **JSON (application/json)**.  Then select the text below and past it into the body of the message:
+Now that we have unique external keys on our customers and products, we can import orders from the outside world. For this lesson we're going to import from scripted JSON records via **Postman**.  Open up a new tab in **Postman**, set the request type to **POST**, copy the URL for the orders into the form: https://localhost:PORT#/api/orders. Click on the Body tab and select **RAW** and **JSON (application/json)**.  Then select the text below and past it into the body of the message:
 
 ```json
 [
   {
     "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
-    "productId": { "productExternalKey": { "mnemonic": "DBRUSH" } }
+    "productId": { "productExternalKey": { "mnemonic": "DBRUSH" } },
+    "quantity": 1
   },
   {
     "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
-    "productId": { "productExternalKey": { "mnemonic": "YBUCKET" } }
+    "productId": { "productExternalKey": { "mnemonic": "YBUCKET" } },
+    "quantity": 3
   },
   {
     "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
-    "productId": { "productExternalKey": { "mnemonic": "LBULB40W" } }
+    "productId": { "productExternalKey": { "mnemonic": "LBULB40W" } },,
+    "quantity": 5
   }
 ]
 ```
