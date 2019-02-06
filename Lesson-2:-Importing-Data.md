@@ -26,23 +26,23 @@ At this point you should have a solution that looks like this:
 
 Select the _ValuesController.cs_ that was added by the template and delete it.
 
-## Step 5
+## Step 4
 
 Add the **Microsoft.EntityFrameworkCore** and **GammaFour.Data** packages using the **Tools > NuGet Package Manager > Package Manager Console**.
 
 ![](https://i.imgur.com/uY2wLw6.png)
 
+## Step 5
+
+Right-Click on the **WebApplication2** project in the **Solution Explorer** pane and **Add > New Item** to the project.
+
+![](https://i.imgur.com/3GBXckF.png)
+
+Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd**.
+
+![](https://i.imgur.com/epBzPz1.png)
+
 ## Step 6
-
-Right-Click on the **WebApplication1** project in the **Solution Explorer** pane and **Add > New Item** to the project.
-
-![](https://i.imgur.com/lAcWOJ3.png)
-
-Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd** (Note that everything will work fine with an XML extension, but you should change the extension to XSD.  This will allow the *Visual Studio Designer* to recognize this as a Schema file).
-
-![](https://i.imgur.com/INtnL96.png)
-
-## Step 7
 
 Copy and paste this source into the **DataModel.xsd** file that you just created.
 
