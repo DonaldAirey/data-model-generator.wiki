@@ -12,17 +12,17 @@ Create a new project. **File > New > Project**
 
 In the **New Project** form, select **Installed > Visual C# > .NET Core**. We're going to create a new **ASP.NET Core Web Application** project called **WebApplication2**.
 
-![](https://i.imgur.com/3R3zyjd.png)
+![](https://i.imgur.com/wAdwUmk.png)
 
 Use the **API** template to create the service.  Take all the default settings.
 
-![](https://i.imgur.com/IyWEHUd.png)
+![](https://i.imgur.com/cbCHhyL.png)
 
-## Step 4
+## Step 3
 
 At this point you should have a solution that looks like this:
 
-![](https://i.imgur.com/EXZEpVK.png)
+![](https://i.imgur.com/R89Uj26.png)
 
 Select the _ValuesController.cs_ that was added by the template and delete it.
 
