@@ -67,7 +67,6 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
           <xs:complexType>
             <xs:sequence>
               <xs:element name="CustomerId" type="xs:int" />
-              <xs:element name="Mnemonic" type="xs:string"/>
               <xs:element name="OrderId" gfdata:AutoIncrement="true" type="xs:int" />
               <xs:element name="ProductId" type="xs:int" />
               <xs:element name="Quantity" type="xs:decimal" />
@@ -77,6 +76,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         <xs:element name="Product" gfdata:verbs="Delete,Get,Post,Put">
           <xs:complexType>
             <xs:sequence>
+              <xs:element name="Mnemonic" type="xs:string"/>
               <xs:element name="Name" type="xs:string"/>
               <xs:element name="Price" type="xs:double" />
               <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
@@ -129,11 +129,11 @@ Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**
 
 Give each of the schema files a custom tool to execute.  Select the _DataModel.xsd_ in the root directory and enter **ServerDataModelGenerator** as the _Custom Tool:_
 
-![](https://i.imgur.com/dsDWt7a.png)
+![](https://i.imgur.com/Z0EmH0r.png)
 
 Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Your project should now look like this:
 
-![](https://i.imgur.com/osEPPSo.png)
+![](https://i.imgur.com/jS2y84Z.png)
 
 
 
