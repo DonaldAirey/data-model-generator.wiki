@@ -227,22 +227,20 @@ Now, update your debugger settings to display the Customer records by default wh
 
 Run the Web Application.  Hit hit **F5**.  You should get an empty JSON array in the browser.
 
+## Step 13
 
-
-## Step 14
-
-Now let's import some data to our web service using our generated RESTful API.  Open up some HTTP Utility Tool like **Postman** (you can download that [here](https://www.getpostman.com/downloads/).)  Set the HTTP verb to be **POST** and copy the URL from the browser that the debugger opened (**https://localhost:PORT#/api/customers**) and paste it into the *Enter request URL* box.
+Just like in the first lesson, we're going to import some data using our generated RESTful API.  Open up **Postman** and set the HTTP verb to be **PUT** this time.  We're using the REST concept of a RESOURCE to locate our customers and, because we can reference an unambigous customer using our external identifiers, these calls will be idempotent.  Copy the URL from the browser that the debugger opened (**https://localhost:PORT#/api/customers**) and paste it into the *Enter request URL* box.
 
 Click on the **Body** tab and select **RAW** and **JSON (application/json)** from the drop-down.  Now take the following JSON data and paste it into the body of the message:
 
 ```json
 [
-  { "name": "Marry Shelly" },
-  { "name": "Earnest Hemingway" },
-  { "name": "William Gibson" },
-  { "name": "Henry Miller" },
-  { "name": "R. L. Corey" },
-  { "name": "George R. R. Martin" }
+  { "mnemonic": "MS", "name": "Marry Shelly" },
+  { "mnemonic": "EH", "name": "Earnest Hemingway" },
+  { "mnemonic": "WG", "name": "William Gibson" },
+  { "mnemonic": "HM", "name": "Henry Miller" },
+  { "mnemonic": "RLC", "name": "R. L. Corey" },
+  { "mnemonic": "GRRM", "name": "George R. R. Martin" }
 ]
 ```
 Your Postman screen should look like this:
