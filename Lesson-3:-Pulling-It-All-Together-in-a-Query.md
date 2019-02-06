@@ -98,4 +98,18 @@ namespace WebApplication2.Controllers
     }
 }
 ````
+## Step 3
 
+Build the solution and run it with **F5**.  In the address box of your browser, type in the URL for the Orders API: https://localhost:PORT#/api/orders.  Hit enter.  You should get the new view of the orders joined to the products.
+
+![](https://i.imgur.com/PGw0Dvk.png)
+
+## What's Going On Here
+
+Lets go back to the code we pasted into the **OrdersController**.
+
+````C#
+            using (TransactionScope transactionScope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+            {
+````
+All actions inside the **ServerDataModel** are transactions.  This ensures that data that is committed to the in-memory database is also committed to the relational database (or it is completely rolled back).
