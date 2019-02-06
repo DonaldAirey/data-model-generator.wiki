@@ -109,14 +109,14 @@ Build the solution and run it with **F5**.  In the address box of your browser, 
 Lets go back to the code we pasted into the **OrdersController**.
 
 ````C#
-    using (TransactionScope transactionScope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
-    {
+using (TransactionScope transactionScope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
+{
 ````
 All actions inside the **ServerDataModel** are transactions.  This ensures that data that is committed to the in-memory database is also committed to the relational database (or it is completely rolled back).
 ````C#
-        await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout);
-        await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout);
-        await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout);
+    await this.dataModel.Orders.Lock.EnterReadLockAsync(this.lockTimeout);
+    await this.dataModel.Products.Lock.EnterReadLockAsync(this.lockTimeout);
+    await this.dataModel.Orders.ProductOrderKey.Lock.EnterReadLockAsync(this.lockTimeout);
 ````
 All objects in the in-memory database have *Read/Write* locks on them.  You must enter a *Read* lock before you can read anything from a table, index, foreign index or row.  Failure to enter the lock before reading can lead to corrupted results as another thread may be writing while you're reading.
 
