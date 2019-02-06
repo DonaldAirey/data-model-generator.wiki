@@ -297,6 +297,8 @@ Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one do
 ## What's Going On Here
 
 Let's take a look at the JSON we used to import these records.  The internal key is an auto-generated integer, chosen because of the speed of looking up records and the fact that it increases monotonically.  Because it's auto-generated, we have no idea what the key for any give record will be ahead of time.  We won't know until we actually create the record and that doesn't help an external system or a script.
+
 The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done, the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key in the parent table for the value, then the lookup is performed and the internal key replaces the instructions to find a parent using a unique key.
+
 This is a powerful, extensive mechanism that can be used to import and script data from any number of sources, and still chose internal keys based on your need for speed or storage.  Best of all, it's generated for you.  All that you need to focus on is providing unique keys on your table to make the translation between the outside world and your internal keys.
 
