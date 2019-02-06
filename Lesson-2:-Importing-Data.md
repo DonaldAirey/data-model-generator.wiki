@@ -306,7 +306,7 @@ Let's take a look at the JSON we used to import these records.  The internal key
 ```
 
 
-The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done, the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key in the parent table for the value, then the lookup is performed and the internal key replaces the instructions to find a parent using a unique key.
+The API will examine the incoming records.  If the value for the "customerId" is the native key, then nothing extra is done; the API will attempt to use the raw value when looking up parent records.  However, if you provide the name of a unique key in the parent table for the value, then the lookup is performed on that table and the internal key replaces incoming parameter for the, say, customer identifier.  So even though we didn't know the internal identifier of the customer or product, we can reference them symbolically in a script.
 
-This is a powerful, extensive mechanism that can be used to import and script data from any number of sources, and still chose internal keys based on your need for speed or storage.  Best of all, it's generated for you.  All that you need to focus on is providing unique keys on your table to make the translation between the outside world and your internal keys.
+This is a powerful, extensive mechanism that can be used to import and script data.  Best of all, the translation is generated for you.  All that you need to focus on is providing unique keys on your table that translate the outside world for you.
 
