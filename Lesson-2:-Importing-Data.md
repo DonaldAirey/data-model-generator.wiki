@@ -245,21 +245,21 @@ Click on the **Body** tab and select **RAW** and **JSON (application/json)** fro
 ```
 Your Postman screen should look like this:
 
-![](https://i.imgur.com/xSPyl5D.png)
+![](https://i.imgur.com/VByzhW4.png)
 
-Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.
-For the last step, we're going to add some products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
+Hit the **Send** button.  You'll get back a 200 OK status.  Now go to your web browser and hit **F5** and you'll see your records stored in the cache and on the database server.
+Now add our set of products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
 
 ```json
 [
-  { "name": "Dog Brush" },
-  { "name": "Yellow Bucket" },
-  { "name": "Duct Tape" },
-  { "name": "Pitch Fork" },
-  { "name": "Ladder" },
-  { "name": "4 x 4 Post" },
-  { "name": "Blue Paint - 1 Gal." },
-  { "name": "40 W Light Bulb" }
+  { "mnemonic": "DBRUSH", "name": "Dog Brush" },
+  { "mnemonic": "YBUCKET", "name": "Yellow Bucket" },
+  { "mnemonic": "GDTAPE", "name": "Gray Duct Tape" },
+  { "mnemonic": "PF", "name": "Pitch Fork" },
+  { "mnemonic": "LADDER12", "name": "12' Ladder" },
+  { "mnemonic": "POST844", "name": "8' x 4 x 4 Post" },
+  { "mnemonic": "BPAINT1", "name": "Blue Paint - 1 Gal." },
+  { "mnemonic": "LBULB40W", "name": "40 W Light Bulb" }
 ]
 ```
 Your PostMan form should look like this:
