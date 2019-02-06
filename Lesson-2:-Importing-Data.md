@@ -290,7 +290,7 @@ Now that we have unique external keys on our customers and products, we can impo
 ```
 Your **Postman** form should look like this:
 
-![](https://i.imgur.com/IZ1R9zu.png)
+![](https://i.imgur.com/gMjb4xE.png)
 
 Hit the **Send** button.  We've now added three orders for *Mary Shelly*: one dog brush, one yellow bucket and one light bulb.
 
