@@ -286,7 +286,7 @@ Now that we have unique external keys on our customers and products, we can impo
   },
   {
     "customerId": { "customerExternalKey": { "mnemonic": "MS" } },
-    "productId": { "productExternalKey": { "mnemonic": "LBULB40W" } },,
+    "productId": { "productExternalKey": { "mnemonic": "LBULB40W" } },
     "quantity": 5
   }
 ]
