@@ -161,6 +161,6 @@ How hit the **Send** button.  You should get back a status of **200 OK**.  Switc
 
 ![](https://i.imgur.com/tCX39iN.png) 
 
-This is the real power of the **Data Model Generator** tool and what separates it from ordinary ORMs: this query didn't access the relational database.  It was served directly from memory.
-
 Examine the **Output** pane in your IDE.  When you execute some operation on the relational database you'll see the query in this window.  Clear out the **Output** window and perform this exercise again, changing the price in the **Postman** form and hit **Send**.  Before refreshing your browser, clear the **Output** window in the IDE.  After you've refreshed the browser, go back and look at the **Output** window again: no SQL was executed when servicing this query!
+
+This is the real power of the **Data Model Generator** tool and what separates it from ordinary ORMs.  The new price was written through the cache and the query was served directly from memory.
