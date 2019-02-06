@@ -57,8 +57,9 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         <xs:element name="Customer" gfdata:verbs="Delete,Get,Post,Put">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="Name" type="xs:string"/>
               <xs:element name="CustomerId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="Mnemonic" type="xs:string"/>
+              <xs:element name="Name" type="xs:string"/>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -66,6 +67,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
           <xs:complexType>
             <xs:sequence>
               <xs:element name="CustomerId" type="xs:int" />
+              <xs:element name="Mnemonic" type="xs:string"/>
               <xs:element name="OrderId" gfdata:AutoIncrement="true" type="xs:int" />
               <xs:element name="ProductId" type="xs:int" />
               <xs:element name="Quantity" type="xs:decimal" />
@@ -75,9 +77,9 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         <xs:element name="Product" gfdata:verbs="Delete,Get,Post,Put">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
               <xs:element name="Name" type="xs:string"/>
               <xs:element name="Price" type="xs:double" />
+              <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -87,6 +89,10 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
       <xs:selector xpath=".//mstns:Customer" />
       <xs:field xpath="mstns:CustomerId" />
     </xs:unique>
+    <xs:unique name="CustomerExternalKey">
+      <xs:selector xpath=".//mstns:Customer" />
+      <xs:field xpath="mstns:Mnemonic" />
+    </xs:unique>
     <xs:unique name="OrderKey" gfdata:IsPrimaryKey="true">
       <xs:selector xpath=".//mstns:Order" />
       <xs:field xpath="mstns:OrderId" />
@@ -94,6 +100,10 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
     <xs:unique name="ProductKey" gfdata:IsPrimaryKey="true">
       <xs:selector xpath=".//mstns:Product" />
       <xs:field xpath="mstns:ProductId" />
+    </xs:unique>
+    <xs:unique name="ProductExternalKey">
+      <xs:selector xpath=".//mstns:Product" />
+      <xs:field xpath="mstns:Mnemonic" />
     </xs:unique>
     <xs:keyref name="CustomerOrderdKey" refer="CustomerKey">
       <xs:selector xpath=".//mstns:Order" />
@@ -107,13 +117,15 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 </xs:schema>
 ```
 
+Note that in the *Customer* and *Product* tables, we've added a *Mnemonic* property.  Also, we've created unique indices for these properties that will allow us to import data using the mnemonics.
+
 Save the file with **Ctrl+S**.
 
-## Step 8
+## Step 7
 
 Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
-## Step 9
+## Step 8
 
 Give each of the schema files a custom tool to execute.  Select the _DataModel.xsd_ in the root directory and enter **ServerDataModelGenerator** as the _Custom Tool:_
 
