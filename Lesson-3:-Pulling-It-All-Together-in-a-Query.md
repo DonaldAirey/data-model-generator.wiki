@@ -136,3 +136,19 @@ The parameter to this call is the maximum amount of time you're willing to wait 
 ````
 This is where we lock the individual records in our query.  Recursive locking is not supported, so we need a mechanism to make sure we don't lock the parent record more than once.  The **HashSet** is how we keep track of what has been locked already.  Then we iterate through all of the **Orders** locking the parent **Products** records as we go.  This may seem like a lot of work just to iterate through a table, but this is a multi-threaded database and we need to explicitly protect the information and *just* the information we need to satisfy a query.  You'll see the payoff in Step 5.
 
+````C#
+    orders.Add(new { order.Quantity, product.Name, product.Price, Total = order.Quantity * (decimal)product.Price });
+````
+Once the resources have been locked for reading, we can join the **Orders** to the **Products** to create the business view of our data.
+
+## Step 4
+
+With the browser still showing our orders, let's open **Postman** back up and change the price of a product.  Select a new tab in **Postman** and select **Put** as the verb as we're going to be updating an existing resource this time.  Use the following URL for the **Put** operation: https://localhost:PORT#/api/products/productExternalKey/LBULB40W .  As with the other lessons, we need to select **Body** **Raw** **JSON(application/JSON)** to specify the format of the body.  Now copy and paste this record into the body of the request:
+````xml
+{
+    "mnemonic": "LBULB40W",
+    "name": "40 W Light Bulb",
+    "price": 0.99
+}
+````
+
