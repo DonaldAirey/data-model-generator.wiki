@@ -264,7 +264,7 @@ Now add our set of products.  Select a new tab in PostMan and select **POST** fo
 ```
 Your PostMan form should look like this:
 
-![](https://i.imgur.com/chDB1E4.png)
+![](https://i.imgur.com/kZL6JQq.png)
 
 Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
 
