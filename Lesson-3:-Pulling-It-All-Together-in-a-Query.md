@@ -134,7 +134,7 @@ The parameter to this call is the maximum amount of time you're willing to wait 
                         products.Add(product);
                     }
 ````
-This is where we lock the individual records in our query.  Recursive locking is not supported, so we need a mechanism to make sure we don't lock the parent record more than once.  The **HashSet** is how we keep track of what has been locked already.  Then we iterate through all of the **Orders** locking the parent **Products** records as we go.  This may seem like a lot of work just to iterate through a table, but this is a multi-threaded database and we need to explicitly protect the information and *just* the information we need to satisfy a query.  You'll see the payoff in Step 5.
+This is where we lock the individual records in our query.  Recursive locking is not supported, so we need a mechanism to make sure we don't lock the parent record more than once.  The **HashSet** is how we keep track of what has been locked already.  Then we iterate through all of the **Orders** locking the parent **Products** records as we go.  This may seem like a lot of work just to iterate through a table, but this is a multi-threaded database and we need to explicitly protect the information and *just* the information we need to satisfy a query.  You'll see the payoff in the next step.
 
 ````C#
     orders.Add(new { order.Quantity, product.Name, product.Price, Total = order.Quantity * (decimal)product.Price });
@@ -157,8 +157,10 @@ Your **Postman** form should look like this:
 
 ![](https://i.imgur.com/j0xHn5l.png)
 
-How hit the **Send** button.  You should get back a status of **200 OK**.  Switch back to the browser started by the IDE when you debugged your application.  Hit the *F5* key or refresh button and you'll see the change propagate through the report.
+How hit the **Send** button.  You should get back a status of **200 OK**.  Switch back to the browser started by the IDE when you debugged your application.  Hit the **F5** key or refresh button and you'll see the change propagate through the report.
 
 ![](https://i.imgur.com/tCX39iN.png) 
 
-This is the real power of the *Data Model Generator* tool and what separates it from ordinary ORMs: this query didn't access the relational database.  It was served directly from memory.  You can verify this by examining the **Output** pane in your IDE.  When you execute some operation on the relational database you'll see the query in the Output window.  Clear out the output window and perform this exercise again, changing the price in the **Postman** form and hit **Send**.  Before refreshing your browser, clear the output window in the IDE.  After you've refreshed, go back and look at the Output window: no SQL was executed when servicing this query!
+This is the real power of the **Data Model Generator** tool and what separates it from ordinary ORMs: this query didn't access the relational database.  It was served directly from memory.
+
+Examine the **Output** pane in your IDE.  When you execute some operation on the relational database you'll see the query in this window.  Clear out the **Output** window and perform this exercise again, changing the price in the **Postman** form and hit **Send**.  Before refreshing your browser, clear the **Output** window in the IDE.  After you've refreshed the browser, go back and look at the **Output** window again: no SQL was executed when servicing this query!
