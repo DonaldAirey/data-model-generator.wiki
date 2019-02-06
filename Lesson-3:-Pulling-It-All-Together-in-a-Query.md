@@ -121,3 +121,18 @@ All actions inside the **ServerDataModel** are transactions.  This ensures that 
 All objects in the in-memory database have *Read/Write* locks on them.  You must enter a *Read* lock before you can read anything from a table, index, foreign index or row.  Failure to enter the lock before reading can lead to corrupted results as another thread may be writing while you're reading.
 
 The parameter to this call is the maximum amount of time you're willing to wait (-1 means wait forever).  Note that we're locking the foreign index from the **Products** into the **Orders** tables.  We read this index to find the parent record, so it needs a lock on it as well.
+
+````C#
+                HashSet<Product> products = new HashSet<Product>();
+                foreach (Order order in this.dataModel.Orders)
+                {
+                    await order.Lock.EnterReadLockAsync(this.lockTimeout);
+                    Product product = order.Product;
+                    if (products.Contains(product))
+                    {
+                        await product.Lock.EnterReadLockAsync(this.lockTimeout);
+                        products.Add(product);
+                    }
+````
+This is where we lock the individual records in our query.  Recursive locking is not supported, so we need a mechanism to make sure we don't lock the parent record more than once.  The **HashSet** is how we keep track of what has been locked already.  Then we iterate through all of the **Orders** locking the parent **Products** records as we go.  This may seem like a lot of work just to iterate through a table, but this is a multi-threaded database and we need to explicitly protect the information and *just* the information we need to satisfy a query.  You'll see the payoff in Step 5.
+
