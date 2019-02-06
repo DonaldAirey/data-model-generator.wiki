@@ -315,5 +315,5 @@ The API will examine the incoming records.  If the value for the "customerId" is
 
 This is a powerful, extensive mechanism that can be used to import and script data.  Best of all, the translation is generated for you.  All that you need to focus on is providing unique keys on your table that translate the outside world for you.
 
-In our next lesson we'll put all this together and query the in-memory data model for a complete order.
+In our [next lesson](https://github.com/GammaFour/data-model-generator/wiki/Lesson-3:-Pulling-It-All-Together-in-a-Query) we'll put all this together and query the in-memory data model for a complete order.
 
