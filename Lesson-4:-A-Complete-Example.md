@@ -66,7 +66,7 @@ Verify that this is the host and port in the browser that was started in Step 5.
 
 ## Step 7
 
-Now, we need to tell the loader what files we're going to load into the in-memory database.  Double click on the **Data > Index.json** file and have a quick look at it.  This is a very simple but extensible script that tells the loader where to find the data files and what API verbs and resources are used to import the records.  For now, the important thing is we need to tell the debugger where to find this file.
+Now, we need to tell the loader what files we're going to load into the in-memory database.  Double click on the **Data > Index.json** file in the **Solution Explorer** and have a quick look at it.  This is a very simple but extensible script that tells the loader where to find the data files and what API verbs and resources are used to import the records.  For now, the important thing is we need to tell the debugger where to find this file.
 
 Right click on the **Index.json** tab in the editor and chose **Copy Full Path**.  Now, open up the debugger options window by right-clicking on the **Loader** project in the **Solution Explorer** pane and selecting **Properties...** from the drop-down menu.  Select the **Debug** tab on the left hand side, click in the **Application arguments** edit box and hit **Ctrl+V** to paste in the name of the index file.
 
