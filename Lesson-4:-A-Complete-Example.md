@@ -43,7 +43,7 @@ Navigate to the **Package Manager Console** using **Tools > NuGet Package Manage
 
 This will generate a script for creating the database through Entity Framework.
 
-'Update-Database'
+`Update-Database`
 
 Will commit those changes to the database you selected in Step 3.
 
