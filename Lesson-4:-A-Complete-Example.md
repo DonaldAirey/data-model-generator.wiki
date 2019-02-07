@@ -14,7 +14,7 @@ Open up **Subscription Manager.sln** in your IDE.  Build it using **Ctrl+Shift+B
 
 ## Step 3
 
-For this step you'll need access to either an SQL Database or a Postgress Database.  In the **Web Application** project, open up the **appsettings.Development.json** file by double-clicking it.  You should see:
+For this step you'll need access to either an SQL Server Database or a PostgreSQL Database.  In the **Web Application** project, open up the **appsettings.Development.json** file by double-clicking it.  You should see:
 
 ````json
 {
@@ -32,8 +32,40 @@ For this step you'll need access to either an SQL Database or a Postgress Databa
   }
 }
 ````
+Select either **SqlServer** or **PostgreSql** for the DbProvider and update the connection string for your environment.
+Save your changes with **Ctrl+S**.
 
-Navigate to the **Package Manager Console** using the menu selection **Tools > NuGet Package Manager > Package Manager Console**.  In the console, type:
+## Step 4
+
+Navigate to the **Package Manager Console** using **Tools > NuGet Package Manager > Package Manager Console**.  In the Package Manager Console, type:
 
 `Add-Migration InitialMigration`
+
+This will generate a script for creating the database through Entity Framework.
+
+'Update-Database'
+
+Will commit those changes to the database you selected in Step 3.
+
+## Step 5
+
+Start the Web Application with **F5**.  You should get a browser with an empty JSON array.
+
+## Step 6
+
+Go back to your file explorer or source code directory and open the **Loader.sln** project.
+
+Open the **appsettings.json** file.  It should look like:
+
+````json
+{
+  "host": "https://localhost:44371/"
+}
+````
+Verify that this is the host and port in the browser that was started in Step 5.  The loader will attempt to use the REST API that it finds at this base URL address.
+
+## Step 7
+
+Build and run the loader with **F5**.
+
 
