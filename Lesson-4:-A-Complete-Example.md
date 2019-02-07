@@ -66,6 +66,16 @@ Verify that this is the host and port in the browser that was started in Step 5.
 
 ## Step 7
 
-Build and run the loader with **F5**.
+Now, we need to tell the loader what files we're going to load into the in-memory database.  Double click on the **Data > Index.json** file and have a quick look at it.  This is a very simple but extensible script that tells the loader where to find the data files and what API verbs and resources are used to import the records.  For now, the important thing is we need to tell the debugger where to find this file.
+
+Right click on the **Index.json** tab in the editor and chose **Copy Full Path**.  Now, open up the debugger options window by right-clicking on the **Loader** project in the **Solution Explorer** pane and selecting **Properties...** from the drop-down menu.  Select the **Debug** tab on the left hand side, click in the **Application arguments** edit box and hit **Ctrl+V** to paste in the name of the index file.
+
+![](https://i.imgur.com/MKr6tUu.png)
+
+## Step 8
+
+We're now ready to load the data.  Build and run the loader with **F5**.
+When the program is finished, you'll have an in memory database populated with a realistic set of data.
+At this point, feel free to experiment.  Look at the data in the scripted files, attempt to query resources from the browser, or Get, Delete, Put or Post from **Postman**.
 
 
