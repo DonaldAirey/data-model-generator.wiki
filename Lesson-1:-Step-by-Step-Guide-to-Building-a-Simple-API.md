@@ -58,6 +58,14 @@ Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd
 
 ## Step 7
 
+The default viewer for XSD files is the **XML Schema Designer**.  You may be presented with this screen after creating the XSD file:
+
+![](https://imgur.com/D4NfsaJ)
+
+If this is what you see, select "Use the XML Editor to view and edit the underlying XML schema file.  You may want to return to this view to maintain your schema, but for now we're going to edit the raw XML.
+
+## Step 8
+
 Copy and paste this source into the **DataModel.xsd** file that you just created.
 
 ```xml
@@ -121,11 +129,11 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
 
 Save the file with **Ctrl+S**.
 
-## Step 8
+## Step 9
 
 Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**.  Now right-click on the **Controllers** folder and click **Paste**.
 
-## Step 9
+## Step 10
 
 Give each of the schema files a custom tool to execute.  Select the _DataModel.xsd_ in the root directory and enter **ServerDataModelGenerator** as the _Custom Tool:_
 
@@ -135,7 +143,7 @@ Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGene
 
 ![](https://i.imgur.com/osEPPSo.png)
 
-## Step 10
+## Step 11
 
 At this point we have a complete Web Service with a RESTful API.  The next step is to connect it to a database.  For this step, you'll need access to a local or remote version of SQL Server.
 
@@ -207,7 +215,7 @@ This instructs the Web Service's Dependency Injection container how to build and
 
 Build the solution using **Ctrl+Shift+B**.
 
-## Step 11
+## Step 12
 
 The generated code contains a complete description of the entities and their relations that Entity Framework can use to build the persistent database.  Open up the Package Manager Console with **Tools > NuGet Package Manager > Package Manager Console** and type:
 
@@ -217,17 +225,17 @@ When that task has completed, update the database with this new migration with:
 
 ![](https://i.imgur.com/aqvgXXg.png)
 
-## Step 12
+## Step 13
 
 Now, update your debugger settings to display the Customer records by default when you start debugging.  Right click on your **WebApplication1** project in the **Solution Explorer** and click on **Properties**.  Select the **Debug** tab on the right and enter "api/customers" in the **Launch browser** setting:
 
 ![](https://i.imgur.com/Koscrrr.png)
 
-## Step 13
+## Step 14
 
 That's it!  You now have a fully functional, cached Web Service you can access through a RESTful API.  Just hit **F5**.
 
-## Step 14
+## Step 15
 
 Now let's import some data to our web service using our generated RESTful API.  Open up some HTTP Utility Tool like **Postman** (you can download that [here](https://www.getpostman.com/downloads/).)  Set the HTTP verb to be **POST** and copy the URL from the browser that the debugger opened (**https://localhost:PORT#/api/customers**) and paste it into the *Enter request URL* box.
 
