@@ -78,7 +78,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Name" type="xs:string"/>
-              <xs:element name="CustomerId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="CustomerId" gfdata:autoIncrement="true" type="xs:int" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -86,7 +86,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
           <xs:complexType>
             <xs:sequence>
               <xs:element name="CustomerId" type="xs:int" />
-              <xs:element name="OrderId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="OrderId" gfdata:autoIncrement="true" type="xs:int" />
               <xs:element name="ProductId" type="xs:int" />
               <xs:element name="Quantity" type="xs:decimal" />
             </xs:sequence>
@@ -95,7 +95,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         <xs:element name="Product" gfdata:verbs="Delete,Get,Post,Put">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="ProductId" gfdata:autoIncrement="true" type="xs:int" />
               <xs:element name="Name" type="xs:string"/>
               <xs:element name="Price" type="xs:double" />
             </xs:sequence>
@@ -103,15 +103,15 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         </xs:element>
       </xs:choice>
     </xs:complexType>
-    <xs:unique name="CustomerKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="CustomerKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Customer" />
       <xs:field xpath="mstns:CustomerId" />
     </xs:unique>
-    <xs:unique name="OrderKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="OrderKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Order" />
       <xs:field xpath="mstns:OrderId" />
     </xs:unique>
-    <xs:unique name="ProductKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="ProductKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Product" />
       <xs:field xpath="mstns:ProductId" />
     </xs:unique>
@@ -137,7 +137,7 @@ Right-Click on the **DataModel.xsd** in the Solution Explorer and click **Copy**
 
 Give each of the schema files a custom tool to execute.  Select the _DataModel.xsd_ in the root directory and enter **ServerDataModelGenerator** as the _Custom Tool:_
 
-![](https://i.imgur.com/dsDWt7a.png)
+![](https://i.imgur.com/r7N4cEa.png)
 
 Select the **DataModel.xsd** in the _Controllers_ folder and enter **RestApiGenerator** as the Custom Tool.  Your project should now look like this:
 
