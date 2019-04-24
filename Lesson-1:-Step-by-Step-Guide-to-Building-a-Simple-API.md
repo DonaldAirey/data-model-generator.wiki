@@ -60,7 +60,7 @@ Select **ASP.NET Core > Data > XML File** and change the name to **DataModel.xsd
 
 The default viewer for XSD files is the **XML Schema Designer**.  You may be presented with this screen after creating the XSD file:
 
-![](https://imgur.com/D4NfsaJ)
+![](https://i.imgur.com/D4NfsaJ.png)
 
 If this is what you see, select "Use the XML Editor to view and edit the underlying XML schema file.  You may want to return to this view to maintain your schema, but for now we're going to edit the raw XML.
 
