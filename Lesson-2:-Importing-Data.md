@@ -57,7 +57,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
         <xs:element name="Customer" gfdata:verbs="Delete,Get,Post,Put">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="CustomerId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="CustomerId" gfdata:autoIncrement="true" type="xs:int" />
               <xs:element name="Mnemonic" type="xs:string"/>
               <xs:element name="Name" type="xs:string"/>
             </xs:sequence>
@@ -67,7 +67,7 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
           <xs:complexType>
             <xs:sequence>
               <xs:element name="CustomerId" type="xs:int" />
-              <xs:element name="OrderId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="OrderId" gfdata:autoIncrement="true" type="xs:int" />
               <xs:element name="ProductId" type="xs:int" />
               <xs:element name="Quantity" type="xs:decimal" />
             </xs:sequence>
@@ -79,13 +79,13 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
               <xs:element name="Mnemonic" type="xs:string"/>
               <xs:element name="Name" type="xs:string"/>
               <xs:element name="Price" type="xs:double" />
-              <xs:element name="ProductId" gfdata:AutoIncrement="true" type="xs:int" />
+              <xs:element name="ProductId" gfdata:autoIncrement="true" type="xs:int" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
       </xs:choice>
     </xs:complexType>
-    <xs:unique name="CustomerKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="CustomerKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Customer" />
       <xs:field xpath="mstns:CustomerId" />
     </xs:unique>
@@ -93,11 +93,11 @@ Copy and paste this source into the **DataModel.xsd** file that you just created
       <xs:selector xpath=".//mstns:Customer" />
       <xs:field xpath="mstns:Mnemonic" />
     </xs:unique>
-    <xs:unique name="OrderKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="OrderKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Order" />
       <xs:field xpath="mstns:OrderId" />
     </xs:unique>
-    <xs:unique name="ProductKey" gfdata:IsPrimaryKey="true">
+    <xs:unique name="ProductKey" gfdata:isPrimaryKey="true">
       <xs:selector xpath=".//mstns:Product" />
       <xs:field xpath="mstns:ProductId" />
     </xs:unique>
