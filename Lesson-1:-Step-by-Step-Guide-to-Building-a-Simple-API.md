@@ -62,7 +62,7 @@ The default viewer for XSD files is the **XML Schema Designer**.  You may be pre
 
 ![](https://i.imgur.com/D4NfsaJ.png)
 
-If this is what you see, select "Use the XML Editor to view and edit the underlying XML schema file.  You may want to return to this view to maintain your schema, but for now we're going to edit the raw XML.
+If this is what you see, select **Use the XML Editor to view and edit the underlying XML schema file**.  You may want to return to this view to maintain your schema or you may want to switch your default to XML editing.  For now we're going to edit the XML.
 
 ## Step 8
 
