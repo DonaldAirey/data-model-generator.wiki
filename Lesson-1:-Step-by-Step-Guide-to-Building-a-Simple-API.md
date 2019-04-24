@@ -242,33 +242,21 @@ Now let's import some data to our web service using our generated RESTful API.  
 Click on the **Body** tab and select **RAW** and **JSON (application/json)** from the drop-down.  Now take the following JSON data and paste it into the body of the message:
 
 ```json
-[
-  { "name": "Marry Shelly" },
-  { "name": "Earnest Hemingway" },
-  { "name": "William Gibson" },
-  { "name": "Henry Miller" },
-  { "name": "R. L. Corey" },
-  { "name": "George R. R. Martin" }
-]
+{
+  "name": "Marry Shelly"
+}
 ```
 Your Postman screen should look like this:
 
-![](https://i.imgur.com/NCDVQ78.png)
+![](https://i.imgur.com/E8pjNcz.png)
 
-Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your records stored in the cache and on the database server.
-For the last step, we're going to add some products.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
+Great!  Now hit the **Send** button.  You should get back a 200 OK status.  Now go to your web browser and hit **F5**.  You'll see your record stored in the cache and on the database server.  Feel free to repeat this step with other customers that you make up.
+For the last step, we're going to add a product.  Select a new tab in PostMan and select **POST** for the request type using the *products* URL: https://localhost:PORT#/api/products.  Again, click on the Body tab and select **RAW** and **JSON (application/json)**.  Cut and past this batch of products into the body.
 
 ```json
-[
-  { "name": "Dog Brush" },
-  { "name": "Yellow Bucket" },
-  { "name": "Duct Tape" },
-  { "name": "Pitch Fork" },
-  { "name": "Ladder" },
-  { "name": "4 x 4 Post" },
-  { "name": "Blue Paint - 1 Gal." },
-  { "name": "40 W Light Bulb" }
-]
+{
+ "name": "Dog Brush"
+}
 ```
 Your PostMan form should look like this:
 
