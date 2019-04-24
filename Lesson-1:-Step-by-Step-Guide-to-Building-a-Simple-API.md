@@ -255,7 +255,7 @@ For the last step, we're going to add a product.  Select a new tab in PostMan an
 
 ```json
 {
- "name": "Dog Brush"
+ "name": "Dog Brush",
   "price": 23.49
 }
 ```
