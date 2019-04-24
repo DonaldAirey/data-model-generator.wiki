@@ -261,11 +261,11 @@ For the last step, we're going to add a product.  Select a new tab in PostMan an
 ```
 Your PostMan form should look like this:
 
-![](https://imgur.com/bVjQVYm)
+![](https://i.imgur.com/oe2VyyN.png)
 
 Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
 
-![](https://i.imgur.com/O57MT8N.png)
+![](https://i.imgur.com/bVjQVYm.png)
 
 Verify to yourself that this is persistent by shutting down the application and starting it back up again.
 
