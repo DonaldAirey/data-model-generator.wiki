@@ -256,11 +256,12 @@ For the last step, we're going to add a product.  Select a new tab in PostMan an
 ```json
 {
  "name": "Dog Brush"
+  "price": 23.49
 }
 ```
 Your PostMan form should look like this:
 
-![](https://i.imgur.com/ny5TUNx.png)
+![](https://i.imgur.com/oe2VyyN.png)
 
 Hit the **Send** button and you should get back a **200 OK** again.  Verify this by going to the browser started by the IDE and selecting the products URL from the exercise above.  Your browser should look like this:
 
